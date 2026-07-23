@@ -3,6 +3,7 @@ import { FB2View, FB2_VIEW_TYPE } from "./fb2View";
 import { HighlightManager } from "./highlightManager";
 import { BookReaderSettings, DEFAULT_SETTINGS, BookReaderSettingTab } from "./settings";
 import { BookLibraryModal } from "./bookLibraryModal";
+import { BOOK_READER_VIEW_TYPE, BookReaderView } from "./bookReaderView";
 
 export default class BookReaderPlugin extends Plugin {
 	settings!: BookReaderSettings;
@@ -21,6 +22,9 @@ export default class BookReaderPlugin extends Plugin {
 
 		this.registerView(FB2_VIEW_TYPE, (leaf: WorkspaceLeaf) => new FB2View(leaf, this));
 		this.registerExtensions(["fb2"], FB2_VIEW_TYPE);
+
+		this.registerView(BOOK_READER_VIEW_TYPE, (leaf: WorkspaceLeaf) => new BookReaderView(leaf, this));
+		this.registerExtensions(["txt", "md", "html", "htm"], BOOK_READER_VIEW_TYPE);
 
 		this.addCommand({
 			id: "open-books-folder",
