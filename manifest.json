@@ -1,0 +1,10 @@
+{
+  "id": "book-reader-highlighter",
+  "name": "Book Reader & Highlighter",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Читает FB2 (и, частично, другие форматы) прямо в Obsidian, позволяет выделять текст и автоматически создаёт связанные заметки-цитаты.",
+  "author": "You",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

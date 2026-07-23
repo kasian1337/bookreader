@@ -1,0 +1,70 @@
+:root {
+	--br-highlight-color: #ffd54f;
+}
+ 
+.br-fb2-view {
+	overflow-y: auto;
+}
+ 
+.br-fb2-content {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 2rem 1.5rem 6rem;
+	line-height: 1.65;
+	font-size: 1.05rem;
+	user-select: text;
+}
+ 
+.br-fb2-content .br-title {
+	text-align: center;
+	margin-top: 2.5rem;
+}
+ 
+.br-fb2-content .br-subtitle {
+	text-align: center;
+	font-style: italic;
+	opacity: 0.85;
+}
+ 
+.br-fb2-content .br-section {
+	margin-bottom: 1.5rem;
+}
+ 
+.br-fb2-content .br-epigraph,
+.br-fb2-content blockquote {
+	border-left: 3px solid var(--text-faint);
+	padding-left: 1rem;
+	opacity: 0.85;
+	font-style: italic;
+}
+ 
+.br-fb2-content .br-poem {
+	margin: 1rem 0;
+	text-align: center;
+	font-style: italic;
+}
+ 
+mark.br-highlight {
+	background-color: var(--br-highlight-color);
+	color: inherit;
+	border-radius: 2px;
+	padding: 0 2px;
+}
+ 
+.br-highlight-popup {
+	position: fixed;
+	transform: translate(-50%, 0);
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	padding: 4px 10px;
+	border-radius: 6px;
+	font-size: 0.8rem;
+	cursor: pointer;
+	z-index: 9999;
+	box-shadow: var(--shadow-s);
+	white-space: nowrap;
+}
+ 
+.br-highlight-popup:hover {
+	filter: brightness(1.08);
+}
