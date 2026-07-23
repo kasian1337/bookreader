@@ -4,6 +4,7 @@ import type { StoredHighlight } from "./highlightManager";
 
 export interface BookReaderSettings {
 	notesFolder: string;
+	booksFolder: string;
 	highlightColor: string;
 	// путь к книге -> список выделений (координаты хранятся как обычный текст,
 	// поэтому позиционирование при повторном открытии — best effort по поиску подстроки)
@@ -12,6 +13,7 @@ export interface BookReaderSettings {
 
 export const DEFAULT_SETTINGS: BookReaderSettings = {
 	notesFolder: "Book Notes",
+	booksFolder: "Books",
 	highlightColor: "#ffd54f",
 	highlights: {},
 };
@@ -39,6 +41,19 @@ export class BookReaderSettingTab extends PluginSettingTab {
 					.setValue(this.plugin.settings.notesFolder)
 					.onChange(async (value) => {
 						this.plugin.settings.notesFolder = value || "Book Notes";
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(containerEl)
+			.setName("Папка с книгами")
+			.setDesc("Укажите папку внутри vault, например Books. Оттуда плагин покажет доступные книги и откроет их в Obsidian.")
+			.addText((text) =>
+				text
+					.setPlaceholder("Books")
+					.setValue(this.plugin.settings.booksFolder)
+					.onChange(async (value) => {
+						this.plugin.settings.booksFolder = value || "Books";
 						await this.plugin.saveSettings();
 					})
 			);

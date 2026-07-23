@@ -1,7 +1,8 @@
-import { Plugin, TFile, Notice, WorkspaceLeaf, MarkdownView } from "obsidian";
+import { Plugin, TFile, Notice, WorkspaceLeaf, MarkdownView, normalizePath } from "obsidian";
 import { FB2View, FB2_VIEW_TYPE } from "./fb2View";
 import { HighlightManager } from "./highlightManager";
 import { BookReaderSettings, DEFAULT_SETTINGS, BookReaderSettingTab } from "./settings";
+import { BookLibraryModal } from "./bookLibraryModal";
 
 export default class BookReaderPlugin extends Plugin {
 	settings!: BookReaderSettings;
@@ -20,6 +21,12 @@ export default class BookReaderPlugin extends Plugin {
 
 		this.registerView(FB2_VIEW_TYPE, (leaf: WorkspaceLeaf) => new FB2View(leaf, this));
 		this.registerExtensions(["fb2"], FB2_VIEW_TYPE);
+
+		this.addCommand({
+			id: "open-books-folder",
+			name: "Открыть книгу из папки с книгами",
+			callback: () => new BookLibraryModal(this.app, this).open(),
+		});
 
 		this.addCommand({
 			id: "create-note-from-selection",
@@ -46,10 +53,7 @@ export default class BookReaderPlugin extends Plugin {
 		this.addSettingTab(new BookReaderSettingTab(this.app, this));
 
 		this.addRibbonIcon("book-open", "Book Reader & Highlighter", () => {
-			new Notice(
-				"Откройте .fb2 файл — он откроется во встроенном ридере. " +
-					"Для PDF используйте команду «Создать заметку из выделения»."
-			);
+			new BookLibraryModal(this.app, this).open();
 		});
 	}
 
@@ -104,6 +108,31 @@ export default class BookReaderPlugin extends Plugin {
 			'input[title="Page"], #pageNumber'
 		) as HTMLInputElement | null;
 		return pageInput?.value ?? null;
+	}
+
+	getBookFiles(): TFile[] {
+		const folder = normalizePath(this.settings.booksFolder || "Books");
+		const supportedExtensions = new Set(["fb2", "txt", "md", "html", "htm"]);
+
+		return this.app.vault
+			.getFiles()
+			.filter((file) => supportedExtensions.has(file.extension.toLowerCase()))
+			.filter((file) => this.isFileInFolder(file.path, folder))
+			.sort((a, b) => a.basename.localeCompare(b.basename));
+	}
+
+	async openBookFile(file: TFile) {
+		const leaf = this.app.workspace.getLeaf("tab");
+		await leaf.openFile(file);
+	}
+
+	private isFileInFolder(filePath: string, folder: string): boolean {
+		if (!folder || folder === "/") return true;
+		const normalizedFolder = normalizePath(folder);
+		const folderPrefix = normalizedFolder.endsWith("/")
+			? normalizedFolder
+			: `${normalizedFolder}/`;
+		return filePath === normalizedFolder || filePath.startsWith(folderPrefix);
 	}
 
 	async loadSettings() {

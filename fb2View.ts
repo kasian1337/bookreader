@@ -3,7 +3,7 @@ import type BookReaderPlugin from "./main";
 
 export const FB2_VIEW_TYPE = "fb2-book-view";
 
-function fb2ToHtml(xmlText: string): string {
+export function fb2ToHtml(xmlText: string): string {
 	const parser = new DOMParser();
 	const doc = parser.parseFromString(xmlText, "application/xml");
 
